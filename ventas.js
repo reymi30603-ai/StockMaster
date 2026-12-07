@@ -1,0 +1,91 @@
+// Dom Element
+const SectionVentas = document.getElementById("ventas")
+const productoVenta = document.getElementById("producto-venta")
+const btnVenta = document.getElementById("btn-vender")
+const inputCantidad = document.getElementById("cantidad-venta")
+const select = document.getElementById("producto-venta")
+const btnVentas = document.querySelector(".btn-ventas")
+const listaDeVentas = document.getElementById("lista-ventas")
+const ingresos = document.getElementById("ingresos")
+const totalVentas = document.getElementById("total-ventas")
+const today = new Date
+// Estados
+const ventas =[]
+let contador =0
+// Cuerpo del Proyecto
+const actualizarSeleccionarProductos=()=>{
+    productoVenta.innerHTML =`<option value="">Seleccionar producto</option>`
+    inputCantidad.value=""
+    for(let i = 0;i<inventario.length;i++){
+        const option = document.createElement("option")
+        option.value =`${inventario[i].nombre}`
+        option.dataset.id=inventario[i].id
+        option.textContent = `${inventario[i].nombre}`
+        productoVenta.append(option)
+        }
+}
+
+const formularioIncorrecto =(input)=>{
+    if(input.value==""){
+        input.classList.add("border-red")
+        }
+        else(input.classList.remove("border-red"))
+}
+const calcularTotal =(nombre,cantidad)=>{
+    const producto = inventario.find(function(product){
+        return product.nombre == nombre.textContent
+    })
+    return producto.precio * Number(cantidad.textContent)
+}
+const agregarAelArrayVentas = (id,nombre,cantidad,total,fecha)=>{
+    ventas.push({id:Number(id.textContent),nombre:nombre.textContent,cantidad:Number(cantidad.textContent),total:Number(total.textContent),fecha:fecha.textContent})
+}
+const calcularIngresos =()=>{
+    ingresos.textContent = ventas.reduce((acum,venta)=>{
+        acum+=venta.total
+        return acum
+    },0)+"$"
+}
+const calcularCantidadDeVentas=()=>{
+    totalVentas.textContent= ventas.length
+}
+
+const redenderizarHistorial=()=>{
+    const fila = document.createElement("tr")
+    let id = document.createElement("td")
+    contador++
+    id.textContent = contador
+    const nombre = document.createElement("td")
+    nombre.textContent = select.value
+    const cantidad= document.createElement("td")
+    cantidad.textContent = inputCantidad.value
+    const total = document.createElement("td")
+    total.textContent = Number(calcularTotal(nombre,cantidad))
+    const fecha= document.createElement("td")
+    fecha.textContent = `${today.getDate()}/${today.getMonth()+1}/${today.getFullYear()}`
+    fila.append(id,nombre,cantidad,total,fecha)
+    listaDeVentas.append(fila)
+    agregarAelArrayVentas(id,nombre,cantidad,total,fecha)
+}
+
+const RegistrarVenta =()=>{
+    btnVenta.onclick=function(){
+        if(inputCantidad.value==""||inputCantidad.value==0||select.value==""){
+    formularioIncorrecto(inputCantidad)
+    formularioIncorrecto(select)
+        }
+        else{
+            redenderizarHistorial()
+            calcularIngresos()
+            calcularCantidadDeVentas()
+        }
+    }
+}
+
+const iniciarVentas =()=>{
+    btnVentas.addEventListener("click",function(){
+    RegistrarVenta()
+    actualizarSeleccionarProductos()
+    })
+}
+iniciarVentas()

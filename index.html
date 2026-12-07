@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockMaster</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+    <script src="navegacion.js" defer></script>
+    <script src="ventas.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>StockMaster</h1>
+        <span>Panel de administración</span>
+    </header>
+
+    <main>
+
+        <nav id="navegacion">
+            <button class="nav-btn activo" data-section="inventario">Inventario</button>
+            <button class="nav-btn btn-ventas" data-section="ventas">Ventas</button>
+            <button class="nav-btn" data-section="estadisticas">Estadísticas</button>
+        </nav>
+
+        <section id="resumen">
+
+            <article class="stat-card">
+                <span>Productos registrados</span>
+                <h2 id="total-productos">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Unidades disponibles</span>
+                <h2 id="total-stock">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Ventas realizadas</span>
+                <h2 id="total-ventas">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Ingresos totales</span>
+                <h2 id="ingresos">$0</h2>
+            </article>
+
+        </section>
+
+        <section id="inventario" class="panel">
+
+            <div class="panel-header">
+                <h2>Inventario</h2>
+                <button id="btn-agregar">+ Agregar producto</button>
+            </div>
+            <div>
+                <button id="actualizar">Actualizar   Inventario</button>
+            </div>
+
+            <div class="herramientas">
+
+                <input
+                    type="search"
+                    id="buscar-producto"
+                    placeholder="Buscar producto..."
+                >
+
+                <select id="filtro-categoria">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="electronica">Electrónica</option>
+                    <option value="ropa">Ropa</option>
+                    <option value="hogar">Hogar</option>
+                    <option value="alimentacion">Alimentación</option>
+                </select>
+
+                <select id="ordenar-productos">
+                    <option value="id">Ordenar Por Id</option>
+                    <option value="precio-menor">Precio: menor a mayor</option>
+                    <option value="precio-mayor">Precio: mayor a menor</option>
+                    <option value="stock">Menor existencia</option>
+                </select>
+
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-productos">
+
+                    </tbody>
+
+                </table>
+
+                <p id="mensaje-inventario">
+                    No hay mas productos registrados.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="ventas" class="panel oculto">
+
+            <div class="panel-header">
+                <h2>Registro de ventas</h2>
+            </div>
+
+            <div class="formulario-venta">
+
+                <label for="producto-venta">Producto</label>
+
+                <select id="producto-venta">
+                    <option value="">Seleccionar producto</option>
+                </select>
+
+                <label for="cantidad-venta">Cantidad</label>
+
+                <input
+                    type="number"
+                    id="cantidad-venta"
+                    min="1"
+                    placeholder="Cantidad"
+                >
+
+                <button id="btn-vender">Registrar venta</button>
+
+            </div>
+
+            <h3>Historial de ventas</h3>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID de venta</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-ventas">
+
+                    </tbody>
+
+                </table>
+
+                <p id="mensaje-ventas">
+                    Todavía no hay ventas registradas.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="estadisticas" class="panel oculto">
+
+            <div class="panel-header">
+                <h2>Estadísticas del negocio</h2>
+            </div>
+
+            <div class="estadisticas-detalle">
+
+                <article>
+                    <span>Producto más vendido</span>
+                    <h3 id="producto-mas-vendido">---</h3>
+                </article>
+
+                <article>
+                    <span>Producto con mayor stock</span>
+                    <h3 id="producto-mayor-stock">---</h3>
+                </article>
+
+                <article>
+                    <span>Unidades vendidas</span>
+                    <h3 id="unidades-vendidas">0</h3>
+                </article>
+
+                <article>
+                    <span>Valor del inventario</span>
+                    <h3 id="valor-inventario">$0</h3>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
