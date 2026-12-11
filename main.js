@@ -22,6 +22,10 @@ const seleccionarCategoria = document.getElementById("filtro-categoria")
 const ordenarProductos = document.getElementById("ordenar-productos")
 const actualizar=document.getElementById("actualizar")
 const btnAgregar = document.getElementById("btn-agregar")
+const buscar= document.getElementById("buscar-producto")
+const volverYactualizar = document.querySelector(".btn-inventario")
+console.log(volverYactualizar)
+
 // EStado de la App 
 let inventario = [...productosIniciales]
 // Cuerpo de la App
@@ -70,6 +74,7 @@ const actualizarUnidadesDisponibles=()=>{
 }
 
 const redenderizarInventaraio = (productos)=>{
+    listaDeProductos.innerHTML=""
     for(let i = 0;i<productos.length;i++){
         crearFilaDeProducto(productos[i])
     }
@@ -120,11 +125,13 @@ const filtarPorOrden=()=>{
     })
 }
 const actualizarInventario=()=>{
-    actualizar.addEventListener("click",function(){
-        listaDeProductos.innerHTML=""
         redenderizarInventaraio(inventario)
         actualizarUnidadesDisponibles()
         actualizarProductosRegistrados()
+}
+const clickEnActualizar=()=>{
+    actualizar.addEventListener("click",function(){
+        actualizarInventario()
     })
 }
 const eliminiarFila = (botonEliminar)=>{
@@ -136,6 +143,14 @@ const eliminiarFila = (botonEliminar)=>{
             inventario = resultado
             actualizarUnidadesDisponibles()
             actualizarProductosRegistrados()
+}
+const buscarProductoPorNombre=(input)=>{
+    input.addEventListener("input",()=>{
+        const resultado = inventario.filter(producto=>{
+            return producto.nombre.toLocaleLowerCase().includes(input.value.toLocaleLowerCase())
+        })
+        redenderizarInventaraio(resultado)
+    })
 }
 const botonCompleta=(botonCompletar)=>{
     const fila = botonCompletar.parentElement.parentElement
@@ -156,6 +171,8 @@ const botonCompleta=(botonCompletar)=>{
     fila.querySelectorAll("input").forEach(input=>{input.disabled = true})
     fila.querySelector("select").disabled=true
 }
+
+
 const editarFila =(botonEditar)=>{
     const fila = botonEditar.parentElement.parentElement
     const IdFila = fila.dataset.id
@@ -229,17 +246,25 @@ const clickEnBotonesFila = ()=>{
         }
     })
 }
+const volverAInventario=()=>{
+    volverYactualizar.addEventListener("click",function(){
+        actualizarInventario()
+        })
+    }
+    
+
 
 const iniciar=()=>{
     redenderizarInventaraio(inventario)
-    actualizarInventario()
+    volverAInventario()
+    clickEnActualizar()
     clickEnBotonesFila()
     actualizarProductosRegistrados()
     actualizarUnidadesDisponibles()
-    cambiarselectCategoriaselectCategoria()
+    cambiarselectCategoria()
     agregarProducto()
     filtarPorOrden()
+    buscarProductoPorNombre(buscar)
 }
-
 
 iniciar()

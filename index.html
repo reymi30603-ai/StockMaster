@@ -9,6 +9,7 @@
     <script src="main.js" defer></script>
     <script src="navegacion.js" defer></script>
     <script src="ventas.js" defer></script>
+    <script src="estadisticas.js" defer></script>
 </head>
 
 <body>
@@ -21,9 +22,9 @@
     <main>
 
         <nav id="navegacion">
-            <button class="nav-btn activo" data-section="inventario">Inventario</button>
+            <button class="nav-btn activo btn-inventario" data-section="inventario">Inventario</button>
             <button class="nav-btn btn-ventas" data-section="ventas">Ventas</button>
-            <button class="nav-btn" data-section="estadisticas">Estadísticas</button>
+            <button class="nav-btn btn-estadisticas" data-section="estadisticas">Estadísticas</button>
         </nav>
 
         <section id="resumen">
@@ -69,8 +70,8 @@
                 >
 
                 <select id="filtro-categoria">
-                    <option value="todas">Todas las categorías</option>
-                    <option value="electronica">Electrónica</option>
+                    <option  value="todas">Todas las categorías</option>
+                    <option  value="electronica">Electrónica</option>
                     <option value="ropa">Ropa</option>
                     <option value="hogar">Hogar</option>
                     <option value="alimentacion">Alimentación</option>
@@ -196,7 +197,7 @@
 
                 <article>
                     <span>Valor del inventario</span>
-                    <h3 id="valor-inventario">$0</h3>
+                    <h3 id="valor-inventario">0</h3>
                 </article>
 
             </div>

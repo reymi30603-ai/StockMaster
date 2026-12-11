@@ -8,6 +8,7 @@ const btnVentas = document.querySelector(".btn-ventas")
 const listaDeVentas = document.getElementById("lista-ventas")
 const ingresos = document.getElementById("ingresos")
 const totalVentas = document.getElementById("total-ventas")
+
 const today = new Date
 // Estados
 const ventas =[]
@@ -23,13 +24,6 @@ const actualizarSeleccionarProductos=()=>{
         option.textContent = `${inventario[i].nombre}`
         productoVenta.append(option)
         }
-}
-
-const formularioIncorrecto =(input)=>{
-    if(input.value==""){
-        input.classList.add("border-red")
-        }
-        else(input.classList.remove("border-red"))
 }
 const calcularTotal =(nombre,cantidad)=>{
     const producto = inventario.find(function(product){
@@ -68,19 +62,57 @@ const redenderizarHistorial=()=>{
     agregarAelArrayVentas(id,nombre,cantidad,total,fecha)
 }
 
+const conseguirProductoDelArrayOriginal=(select)=>{
+    const idProducto =select.selectedOptions[0].dataset.id
+    const productoActual = inventario.find(function(producto){
+        return producto.id === Number(idProducto)
+    })
+    return productoActual
+}
+
+const restarStock=(select)=>{
+    const producto = conseguirProductoDelArrayOriginal(select)
+    console.log(producto)
+    if(producto.stock<Number(inputCantidad.value)||producto.stock===0){
+        
+        return false
+    }
+    else
+        {
+            producto.stock -= Number(inputCantidad.value)
+            return true
+        }
+}
+
+const formularioIncorrecto =(input,texto)=>{
+        input.value=""
+        input.classList.add("border-red")
+        input.placeholder = `${texto}`
+        setTimeout(() => {
+            input.classList.remove("border-red")
+        }, 1000);
+}
+
 const RegistrarVenta =()=>{
     btnVenta.onclick=function(){
-        if(inputCantidad.value==""||inputCantidad.value==0||select.value==""){
-    formularioIncorrecto(inputCantidad)
-    formularioIncorrecto(select)
+        if(inputCantidad.value===""||inputCantidad.value===0||select.value===""){
+            formularioIncorrecto(inputCantidad,"Casilla Vacia")
+            formularioIncorrecto(select)
+            return
         }
-        else{
-            redenderizarHistorial()
+        let resultado = restarStock(select)
+        if(resultado==false){
+            formularioIncorrecto(inputCantidad,"Cantidad no Valida")
+            return
+        }
+        redenderizarHistorial()
             calcularIngresos()
             calcularCantidadDeVentas()
-        }
+        
     }
+    
 }
+
 
 const iniciarVentas =()=>{
     btnVentas.addEventListener("click",function(){
