@@ -2,7 +2,6 @@
 const productoMasVendido = document.getElementById("producto-mas-vendido")
 const productoConMayorStock = document.getElementById("producto-mayor-stock")
 const unidadesMasVendidas = document.getElementById("unidades-vendidas")
-const btn = document.querySelector(".btn-estadisticas")
 const valorDelInventario = document.getElementById("valor-inventario")
 
 const organizarVentasPorCantidad = (array)=>{
@@ -32,7 +31,8 @@ const mostrarMayorStock=(array)=>{
     const resultado =  array.toSorted(function(a,b){
         return b.stock - a.stock
     })
-    productoConMayorStock.textContent = resultado[0].nombre
+
+    productoConMayorStock.textContent = resultado[0]?.nombre??"..."
 }
 const mostrarValorDelInventario=(array)=>{
     const resultado = array.reduce((acum,producto)=>{
@@ -49,12 +49,10 @@ const mostrarUnidadesVendidas=(array)=>{
     },0)
     unidadesMasVendidas.textContent=resultado
 }
-
-btn.addEventListener("click",function(){
+const iniciarEstadisticas=(ventas,inventario)=>{
     mostrarProductoMasVendido(ventas)
     mostrarMayorStock(inventario)
     mostrarValorDelInventario(inventario)
     mostrarUnidadesVendidas(ventas)
-
-})
+}
 

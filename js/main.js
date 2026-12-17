@@ -1,19 +1,3 @@
-
-const productosIniciales = [
-    { id: 1, nombre: "Laptop Lenovo", categoria: "electronica", precio: 650, stock: 12 },
-    { id: 2, nombre: "Teclado mecánico", categoria: "electronica", precio: 45, stock: 25 },
-    { id: 3, nombre: "Mouse inalámbrico", categoria: "electronica", precio: 20, stock: 40 },
-    { id: 4, nombre: "Monitor Samsung", categoria: "electronica", precio: 180, stock: 8 },
-    { id: 5, nombre: "Camiseta deportiva", categoria: "ropa", precio: 18, stock: 35 },
-    { id: 6, nombre: "Pantalón vaquero", categoria: "ropa", precio: 40, stock: 20 },
-    { id: 7, nombre: "Zapatillas Nike", categoria: "ropa", precio: 90, stock: 15 },
-    { id: 8, nombre: "Lámpara LED", categoria: "hogar", precio: 25, stock: 18 },
-    { id: 9, nombre: "Silla ergonómica", categoria: "hogar", precio: 120, stock: 10 },
-    { id: 10, nombre: "Arroz 1kg", categoria: "alimentacion", precio: 2, stock: 100 },
-    { id: 11, nombre: "Aceite 1L", categoria: "alimentacion", precio: 4, stock: 60 },
-    { id: 12, nombre: "Café 250g", categoria: "alimentacion", precio: 6, stock: 45 }
-];
-
 // Elementos del Dom
 const listaDeProductos = document.getElementById("lista-productos")
 let productosRegistrados = document.getElementById("total-productos")
@@ -23,11 +7,10 @@ const ordenarProductos = document.getElementById("ordenar-productos")
 const actualizar=document.getElementById("actualizar")
 const btnAgregar = document.getElementById("btn-agregar")
 const buscar= document.getElementById("buscar-producto")
-const volverYactualizar = document.querySelector(".btn-inventario")
-console.log(volverYactualizar)
+
 
 // EStado de la App 
-let inventario = [...productosIniciales]
+let inventario = JSON.parse(localStorage.getItem("inventario"))||[]
 // Cuerpo de la App
 const crearFilaDeProducto=(producto)=>{
     const fila = document.createElement("tr")
@@ -47,7 +30,9 @@ const crearFilaDeProducto=(producto)=>{
     const editar = document.createElement("button")
     editar.textContent ="Editar"
     editar.dataset.tarea ="editar"
+    editar.classList.add("nav")
     const eliminar = document.createElement("button")
+    eliminar.classList.add("nav")
     eliminar.dataset.tarea = "eliminar"
     eliminar.textContent = "Eliminar"
     acciones.append(editar,eliminar)
@@ -75,7 +60,7 @@ const actualizarUnidadesDisponibles=()=>{
 
 const redenderizarInventaraio = (productos)=>{
     listaDeProductos.innerHTML=""
-    for(let i = 0;i<productos.length;i++){
+    for(let i = 0;i<productos?.length;i++){
         crearFilaDeProducto(productos[i])
     }
 }
@@ -124,14 +109,20 @@ const filtarPorOrden=()=>{
         }
     })
 }
-const actualizarInventario=()=>{
+const actualizarInventarioEnLocal=()=>{
+    localStorage.setItem("inventario",JSON.stringify(inventario))
+    inventario = JSON.parse(localStorage.getItem("inventario"))
+}
+const actualizarInventario=(inventario)=>{
         redenderizarInventaraio(inventario)
         actualizarUnidadesDisponibles()
         actualizarProductosRegistrados()
+        actualizarInventarioEnLocal()
+
 }
 const clickEnActualizar=()=>{
     actualizar.addEventListener("click",function(){
-        actualizarInventario()
+        actualizarInventario(inventario)
     })
 }
 const eliminiarFila = (botonEliminar)=>{
@@ -166,6 +157,7 @@ const botonCompleta=(botonCompletar)=>{
         return producto
     })
     inventario=producto
+    
     botonCompletar.textContent ="✅"
     botonCompletar.disabled= true
     fila.querySelectorAll("input").forEach(input=>{input.disabled = true})
@@ -190,7 +182,7 @@ const editarFila =(botonEditar)=>{
                 </select></td>
     <td><input type=number class="input-precio" min="1" value=${producto.precio}></td> 
     <td><input type=number class="input-stock" min="1" value=${producto.stock}></td>
-    <td><button data-tarea="completar" class="btn-completado">Completado</button></td>    
+    <td><button data-tarea="completar" class="btn-completado" "nav">Completado</button></td>    
     `
 }
 
@@ -224,9 +216,7 @@ const terminarDeAgregarNuevoProducto=(botonTerminarAgregar)=>{
     const stock =Number(fila.querySelector(".input-stock").value)
     inventario.push({id: Number(id), nombre:nombre, categoria:categoria, precio:precio, stock:stock})
     listaDeProductos.innerHTML=""
-    redenderizarInventaraio(inventario)
-    actualizarUnidadesDisponibles()
-        actualizarProductosRegistrados()
+    actualizarInventario(inventario)
 }
 
 
@@ -246,17 +236,12 @@ const clickEnBotonesFila = ()=>{
         }
     })
 }
-const volverAInventario=()=>{
-    volverYactualizar.addEventListener("click",function(){
-        actualizarInventario()
-        })
-    }
+
     
 
 
 const iniciar=()=>{
     redenderizarInventaraio(inventario)
-    volverAInventario()
     clickEnActualizar()
     clickEnBotonesFila()
     actualizarProductosRegistrados()

@@ -4,14 +4,14 @@ const productoVenta = document.getElementById("producto-venta")
 const btnVenta = document.getElementById("btn-vender")
 const inputCantidad = document.getElementById("cantidad-venta")
 const select = document.getElementById("producto-venta")
-const btnVentas = document.querySelector(".btn-ventas")
 const listaDeVentas = document.getElementById("lista-ventas")
 const ingresos = document.getElementById("ingresos")
 const totalVentas = document.getElementById("total-ventas")
 
 const today = new Date
+
 // Estados
-const ventas =[]
+const ventas = JSON.parse(localStorage.getItem("ventas"))||[]
 let contador =0
 // Cuerpo del Proyecto
 const actualizarSeleccionarProductos=()=>{
@@ -29,10 +29,12 @@ const calcularTotal =(nombre,cantidad)=>{
     const producto = inventario.find(function(product){
         return product.nombre == nombre.textContent
     })
-    return producto.precio * Number(cantidad.textContent)
+    const resultado = producto?.precio * Number(cantidad.textContent)??"0"
+    return resultado
 }
 const agregarAelArrayVentas = (id,nombre,cantidad,total,fecha)=>{
     ventas.push({id:Number(id.textContent),nombre:nombre.textContent,cantidad:Number(cantidad.textContent),total:Number(total.textContent),fecha:fecha.textContent})
+    
 }
 const calcularIngresos =()=>{
     ingresos.textContent = ventas.reduce((acum,venta)=>{
@@ -40,6 +42,7 @@ const calcularIngresos =()=>{
         return acum
     },0)+"$"
 }
+
 const calcularCantidadDeVentas=()=>{
     totalVentas.textContent= ventas.length
 }
@@ -61,6 +64,28 @@ const redenderizarHistorial=()=>{
     listaDeVentas.append(fila)
     agregarAelArrayVentas(id,nombre,cantidad,total,fecha)
 }
+const crearTarjetaMedianteArrayVentas =(ventas)=>{
+    const fila = document.createElement("tr")
+    let id = document.createElement("td")
+    id.textContent = ventas.id
+    const nombre = document.createElement("td")
+    nombre.textContent = ventas.nombre
+    const cantidad= document.createElement("td")
+    cantidad.textContent = ventas.cantidad
+    const total = document.createElement("td")
+    total.textContent = ventas.total
+    const fecha= document.createElement("td")
+    fecha.textContent = ventas.fecha
+    fila.append(id,nombre,cantidad,total,fecha)
+    listaDeVentas.append(fila)
+}
+const mostrarVentasGuardadas=()=>{
+    listaDeVentas.innerHTML=""
+    for(let i = 0;i<ventas.length;i++){
+        crearTarjetaMedianteArrayVentas(ventas[i])
+    }
+}
+
 
 const conseguirProductoDelArrayOriginal=(select)=>{
     const idProducto =select.selectedOptions[0].dataset.id
@@ -93,6 +118,10 @@ const formularioIncorrecto =(input,texto)=>{
         }, 1000);
 }
 
+
+const actualizarVentasEnLocal=()=>{
+    localStorage.setItem("ventas",JSON.stringify(ventas))
+}
 const RegistrarVenta =()=>{
     btnVenta.onclick=function(){
         if(inputCantidad.value===""||inputCantidad.value===0||select.value===""){
@@ -106,18 +135,24 @@ const RegistrarVenta =()=>{
             return
         }
         redenderizarHistorial()
-            calcularIngresos()
-            calcularCantidadDeVentas()
-        
-    }
-    
+        calcularIngresos()
+        calcularCantidadDeVentas()
+        actualizarUnidadesDisponibles()
+        actualizarVentasEnLocal()
+        actualizarInventario()
+}
 }
 
 
 const iniciarVentas =()=>{
-    btnVentas.addEventListener("click",function(){
-    RegistrarVenta()
+    actualizarVentasEnLocal()
     actualizarSeleccionarProductos()
-    })
+    actualizarUnidadesDisponibles()
+    mostrarVentasGuardadas()
 }
-iniciarVentas()
+console.log(ventas)
+
+RegistrarVenta()
+calcularIngresos()
+calcularCantidadDeVentas()
+
